@@ -1,0 +1,152 @@
+# Catalog API
+
+## Run Project
+
+### Install Packages
+
+```bash
+npm install
+```
+
+### Start Server
+
+```bash
+node index.js
+```
+
+Server runs on:
+
+```bash
+http://localhost:3025
+```
+
+
+---
+
+# API Testing
+
+## 1. Create Request
+
+### Endpoint
+
+```bash
+POST /request
+```
+
+### Curl
+
+```bash
+curl -X POST http://localhost:3025/request \
+-H "Content-Type: application/json" \
+-d '{
+  "user_id": "user1",
+  "payload": {
+    "message": "hello"
+  }
+}'
+```
+
+
+---
+
+## 2. Get Stats
+
+### Endpoint
+
+```bash
+GET /stats
+```
+
+### Curl
+
+```bash
+curl http://localhost:3025/stats
+```
+
+
+---
+
+## 3. Create Product
+
+### Endpoint
+
+```bash
+POST /products
+```
+
+### Curl
+
+```bash
+curl -X POST http://localhost:3025/products \
+-H "Content-Type: application/json" \
+-d '{
+  "name": "Laptop",
+  "sku": "SKU-001",
+  "image_urls": [
+    "https://example.com/image1.jpg"
+  ],
+  "video_urls": [
+    "https://example.com/video1.mp4"
+  ]
+}'
+```
+
+
+---
+
+## 4. Get Products
+
+### Endpoint
+
+```bash
+GET /products
+```
+
+### Curl
+
+```bash
+curl http://localhost:3025/products
+```
+
+
+---
+
+## 5. Get Product By ID
+
+### Endpoint
+
+```bash
+GET /products/:id
+```
+
+### Curl
+
+```bash
+curl http://localhost:3025/products/PRODUCT_ID
+```
+
+
+---
+
+## 6. Add Product Media
+
+### Endpoint
+
+```bash
+POST /products/:id/media
+```
+
+### Curl
+
+```bash
+curl -X POST http://localhost:3025/products/PRODUCT_ID/media \
+-H "Content-Type: application/json" \
+-d '{
+  "image_urls": [
+    "https://example.com/new-image.jpg"
+  ],
+  "video_urls": [
+    "https://example.com/new-video.mp4"
+  ]
+}'
+```
